@@ -1,0 +1,138 @@
+{% extends "base.html" %}
+
+{% block title %}
+Home
+{% endblock %}
+
+{% block content %}
+
+<div class="text-center mt-5">
+
+    <h1 class="display-4">
+        Job Application Tracker
+    </h1>
+
+    <p class="lead">
+        Track your job applications and companies.
+    </p>
+
+    <div class="mt-4">
+
+{% if current_user.is_authenticated %}
+
+    <a href="/dashboard"
+        class="btn btn-primary btn-lg">
+        Go to Dashboard
+    </a>
+
+{% else %}
+
+    <a href="/register"
+        class="btn btn-primary btn-lg">
+        Create Account
+    </a>
+
+    <a href="/login"
+        class="btn btn-outline-primary btn-lg">
+        Login
+    </a>
+
+{% endif %}
+
+    </div>
+
+</div>
+
+<hr class="my-5">
+
+<div class="row text-center">
+
+    <div class="col-md-4 mb-3">
+
+        <div class="card">
+
+            <div class="card-body">
+
+                <h5>Users</h5>
+
+                <h2>{{ total_users }}</h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-4 mb-3">
+
+        <div class="card">
+
+            <div class="card-body">
+
+                <h5>Companies</h5>
+
+                <h2>{{ total_companies }}</h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-4 mb-3">
+
+        <div class="card">
+
+            <div class="card-body">
+
+                <h5>Jobs</h5>
+
+                <h2>{{ total_jobs }}</h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<hr class="my-5">
+
+<h2>Quick Actions</h2>
+
+<div class="mt-3">
+
+    <a href="/companies"
+        class="btn btn-outline-secondary">
+        Companies
+    </a>
+
+    <a href="/companies/create"
+        class="btn btn-primary">
+        Create Company
+    </a>
+
+    <a href="/jobs"
+        class="btn btn-outline-secondary">
+        Jobs
+    </a>
+
+    <a href="/jobs/create"
+        class="btn btn-primary">
+        Create Job
+    </a>
+
+    <a href="/dashboard"
+        class="btn btn-outline-secondary">
+        Dashboard
+    </a>
+
+    <a href="/users"
+        class="btn btn-outline-secondary">
+        Users
+    </a>
+
+</div>
+
+{% endblock %}

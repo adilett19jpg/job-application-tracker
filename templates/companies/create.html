@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block title %}
+Create Company
+{% endblock %}
+
+{% block content %}
+
+<h1>Create Company</h1>
+
+<div class="card">
+
+    <div class="card-body">
+
+        <form method="POST">
+
+            {{ form.hidden_tag() }}
+
+            <div class="mb-3">
+
+                {{ form.name.label(class="form-label") }}
+
+                {{ form.name(class="form-control") }}
+
+            </div>
+
+            <div class="mb-3">
+
+                {{ form.industry.label(class="form-label") }}
+
+                {{ form.industry(class="form-control") }}
+
+            </div>
+
+            <div class="mb-3">
+
+                {{ form.location.label(class="form-label") }}
+
+                {{ form.location(class="form-control") }}
+
+            </div>
+
+            <div class="mb-3">
+
+                {{ form.website.label(class="form-label") }}
+
+                {{ form.website(class="form-control") }}
+
+            </div>
+
+            <button
+                type="submit"
+                class="btn btn-primary">
+                Create Company
+            </button>
+
+            <a href="/companies"
+                class="btn btn-secondary">
+                Cancel
+            </a>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}
